@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saylani Welfare International Trust</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --saylani-blue: #004d99; --saylani-green: #8dc63f; }
+        .navbar { border-bottom: 3px solid var(--saylani-green); }
+        .hero-section { 
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://www.saylaniwelfare.com/static/media/banner1.04944d67.jpg'); 
+            background-size: cover; 
+            color: white; 
+            padding: 80px 0; 
+            text-align: center; 
+        }
+        .section-title { color: var(--saylani-blue); font-weight: bold; margin-top: 40px; margin-bottom: 20px; }
+        .btn-saylani { background-color: var(--saylani-blue); color: white; border-radius: 20px; padding: 10px 30px; }
+        .btn-saylani:hover { background-color: #003366; color: white; }
+        #registration { background-color: #f8f9fa; padding: 50px 0; }
+        .footer { background: #333; color: white; padding: 20px 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-light bg-white sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="https://www.saylaniwelfare.com/static/media/logo_saylaniwelfare.22bf7096.png" alt="Saylani Logo" height="60">
+        </a>
+        <div class="d-flex">
+            <a href="#about" class="nav-link px-3 fw-bold">About</a>
+            <a href="#roti-bank" class="nav-link px-3 fw-bold">Roti Bank</a>
+            <a href="#registration" class="nav-link px-3 fw-bold">Registration</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <div class="container">
+        <h1 class="display-4 fw-bold">SAYLANI WELFARE</h1>
+        <p class="lead">Trust for the needy and a hope for the hopeless</p>
+    </div>
+</section>
+
+<div class="container" id="about">
+    <h2 class="section-title text-center">About Us</h2>
+    <p class="text-center">Saylani Welfare is working since 1999 to help the poor and needy people of Pakistan by providing food, health, and education services.</p>
+</div>
+
+<div class="container py-5" id="roti-bank">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 class="section-title">Saylani Roti Bank</h2>
+            <p>Our mission is "Koi Bhooka Na Soye" (No one should go to sleep hungry). We provide free meals to thousands of people daily at various locations.</p>
+        </div>
+        <div class="col-md-6 text-center">
+            <div class="p-5 border rounded bg-light">
+                <i class="fas fa-utensils fa-3x mb-3" style="color: var(--saylani-green);"></i>
+                <h4>Dastarkhwan Services</h4>
+                <p>Available 24/7 for the needy.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="registration">
+    <div class="container">
+        <h2 class="section-title text-center">SMIT Course Registration</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-7 card p-4 shadow-sm">
+                <form id="studentForm">
+                    <div class="mb-3"><input type="text" class="form-control" id="full_name" placeholder="Full Name" required></div>
+                    <div class="mb-3"><input type="text" class="form-control" id="cnic" placeholder="CNIC (e.g. 42101-1234567-1)" required></div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><input type="email" class="form-control" id="email" placeholder="Email" required></div>
+                        <div class="col-md-6 mb-3"><input type="text" class="form-control" id="phone" placeholder="Phone" required></div>
+                    </div>
+                    <div class="mb-3"><input type="text" class="form-control" id="address" placeholder="Address" required></div>
+                    <div class="mb-3">
+                        <select class="form-select" id="program" required>
+                            <option value="">Select Course</option>
+                            <option value="Web Dev">Web & Mobile App Development</option>
+                            <option value="Graphic">Graphic Designing</option>
+                            <option value="AI">AI & Chatbot</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-saylani w-100 fw-bold">Submit Application</button>
+                </form>
+                <div id="regMsg" class="mt-3 text-center fw-bold"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer text-center">
+    <p>&copy; 2025 Saylani Welfare International Trust | SMIT Test Project</p>
+</footer>
+
+<script type="text/javascript">
+    (function(d, m){
+        var kommunicateSettings = {
+            "appId": "YOUR_APP_ID_HERE", // Yahan apni Kommunicate ID dalein
+            "popupWidget": true,
+            "automaticChatOpenOnNavigation": true
+        };
+        var s = document.createElement("script"); s.type = "text/javascript"; s.async = true;
+        s.src = "https://widget.kommunicate.io/v2/kommunicate.app";
+        var h = d.getElementsByTagName("head")[0]; h.appendChild(s);
+        window.kommunicate = m; m._globals = kommunicateSettings;
+    })(document, window.kommunicate || {});
+</script>
+
+<script>
+    // Frontend form submission logic
+    document.getElementById('studentForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = {
+            full_name: document.getElementById('full_name').value,
+            cnic: document.getElementById('cnic').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            address: document.getElementById('address').value,
+            program: document.getElementById('program').value
+        };
+        
+        const msg = document.getElementById('regMsg');
+        msg.innerHTML = "Submitting... ⏳";
+
+        try {
+            const res = await fetch('/api/register-form', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+            const result = await res.json();
+            if(res.ok) {
+                msg.className = "mt-3 text-center text-success";
+                msg.innerText = "Success! Data saved in MongoDB. ✅";
+                document.getElementById('studentForm').reset();
+            } else {
+                msg.className = "mt-3 text-center text-danger";
+                msg.innerText = "Error: " + result.error;
+            }
+        } catch (err) {
+            msg.innerText = "Server error! Node.js run ho raha hai?";
+        }
+    });
+</script>
+
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Saylani-Roti-Bank"
+  agent-id="140607dc-b8f4-4abf-84ea-2ed5934216d6"
+  language-code="en"
+></df-messenger>
+</body>
+</html>
